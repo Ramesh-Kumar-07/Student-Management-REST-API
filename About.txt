@@ -1,0 +1,48 @@
+🟡 Exception handling ->
+        in Spring Boot is the process of catching, managing, and responding to errors in a consistent way.
+        Instead of returning stack traces or generic error pages, Spring Boot allows you to send meaningful HTTP responses to clients.
+
+🔴 Why Exception Handling?
+       🟢 Without exception handling:
+            The application may return a generic 500 Internal Server Error.
+            Clients receive confusing error messages.
+            Code becomes cluttered with try-catch blocks.
+       🟢 With proper exception handling:
+            Cleaner code
+            Centralized error management
+            Consistent API responses
+            Better debugging and logging
+
+🟡 Common HTTP Status Codes ->
+        +-----------------------------+-------------------------+-----------------------------------+
+        | Status Code                 | Meaning                 | Typical Use                       |
+        | ----------------------------| ----------------------- | --------------------------------- |
+        |  200 OK                     | Success                 | Request completed successfully    |
+        |  201 Created                | Resource created        | Successful POST request           |
+        |  400 Bad Request            | Invalid input           | Validation or malformed request   |
+        |  401 Unauthorized           | Authentication required | Missing or invalid credentials    |
+        |  403 Forbidden              | Access denied           | Authenticated but not allowed     |
+        |  404 Not Found              | Resource doesn't exist  | User or item not found            |
+        |  409 Conflict               | Resource conflict       | Duplicate data, version conflicts |
+        |  500 Internal Server Error  | Unexpected server error | Unhandled exceptions              |
+        +-----------------------------+-------------------------+-----------------------------------+
+
+🔴 when a Spring Handle exceptions then responses are generic form like this ->
+        {
+            "timestamp": "2026-07-07T06 :44:43.670Z"
+            "status": 500,
+            "error": "Internal Server Error",
+            "message": "No value present",
+            "path": "/api/students/100"
+        }
+
+🟡 A response can be look like ->
+      Response :
+          HTTP/1.1 200 OK                   → Status
+          Content-Type: application/json    → Header
+          Content-Length: 45                → Header
+          Cache-Control: no-cache           → Header
+          {                                 → Body
+            "name": "Ramesh",
+            "age": 24
+          }
